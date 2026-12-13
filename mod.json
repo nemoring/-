@@ -3,7 +3,15 @@
   "gd": { "win": "2.2091", "android": "2.2091" },
   "id": "nemoring.blockscript",
   "name": "GD BlockScript",
-  "version": "v0.1.0",
+  "version": "v0.2.0",
   "developer": "nemoring",
-  "description": "Visual block editor for triggers"
+  "description": "Visual block editor for triggers",
+  "resources": {
+    "fonts": {
+      "cyr": { "path": "DejaVuSans-Bold.ttf", "size": 40, "charset": "32-126,1025,1040-1103,1105,8212,8226" }
+    }
+  },
+  "settings": {
+    "show-names": { "type": "bool", "name": "Show names above triggers", "default": true }
+  }
 }
