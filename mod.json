@@ -1,8 +1,8 @@
 {
   "geode": "6.1.0",
-  "gd": { "win": "2.2091", "android64": "2.2091" },
-  "id": "yourname.blockscript",
+  "gd": { "win": "2.2091", "android": "2.2091" },
+  "id": "nemoring.blockscript",
   "name": "GD BlockScript",
   "version": "v0.1.0",
-  "developer": "yourname"
+  "developer": "nemoring"
 }
