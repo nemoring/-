@@ -162,6 +162,7 @@ static ccColor3B colorOf(int id) {
 }
 
 class NamePopup : public Popup {
+    Function<void(std::string)> m_done;
     bool init(std::string const& old, Function<void(std::string)> done) {
         if (!Popup::init(260.f, 130.f)) return false;
         this->setTitle("Trigger name");
@@ -171,12 +172,25 @@ class NamePopup : public Popup {
         input->setPosition({130.f, 70.f});
         m_mainLayer->addChild(input);
         auto ok = CCMenuItemExt::createSpriteExtra(ButtonSprite::create("OK"),
-            [this, input, done = std::move(done)](auto) mutable {
-                done(std::string(input->getString().c_str()));
+            [this, input](auto) {
+                m_done(std::string(input->getString().c_str()));
                 this->onClose(nullptr);
             });
-        ok->setPosition({130.f, 30.f});
+        ok->setPosition({70.f, 30.f});
         m_buttonMenu->addChild(ok);
+        // Takes the clipboard as is, bypassing GD's text field (which may drop Cyrillic).
+        auto paste = CCMenuItemExt::createSpriteExtra(ButtonSprite::create("Paste"), [this](auto) {
+            auto copied = utils::clipboard::read();
+            if (copied.empty()) {
+                Notification::create("Clipboard is empty", NotificationIcon::Warning)->show();
+                return;
+            }
+            m_done(std::string(copied.c_str()));
+            this->onClose(nullptr);
+        });
+        paste->setPosition({175.f, 30.f});
+        m_buttonMenu->addChild(paste);
+        m_done = std::move(done);
         return true;
     }
 public:
