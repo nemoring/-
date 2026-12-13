@@ -4,5 +4,6 @@
   "id": "nemoring.blockscript",
   "name": "GD BlockScript",
   "version": "v0.1.0",
-  "developer": "nemoring"
+  "developer": "nemoring",
+  "description": "Visual block editor for triggers"
 }
